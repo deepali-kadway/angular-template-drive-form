@@ -8,6 +8,8 @@
   <div class="form-group">
     <label for="email">Email address</label>
     <!-- ngModel is a directive used to create a formControl. It is used to track the value and validity of the input field. -->
+    <!-- We can use #email template variable to access the ngModel instance and check for validity of the form control -->
+     <!-- We can also check to see if the form control is touched, untouched, pristine, valid, invalid, etc. -->
     <input
       type="email"
       class="form-control"
@@ -15,12 +17,23 @@
       name="email"
       aria-describedby="emailHelp"
       placeholder="Enter email"
-      ngModel="person.email"
+      [(ngModel)]="person.email"
+      #email="ngModel"
+      required
+        email
+        minlength="5"
+        maxlength="20"
     />
+    <div class="text-danger" *ngIf="email.errors && email.invalid && email.touched">
+        <div *ngIf="email.errors['required']">Email is required</div>
+        <div *ngIf="email.errors['email']">Email is not valid</div>
+        <div *ngIf="email.errors['minlength']">Email must be at least 5 characters long</div>
+        <div *ngIf="email.errors['maxlength']">Enail must be max 20 characters long</div>
+        <pre>{{email.errors | json }}</pre>
+    </div>
     <small id="emailHelp" class="form-text text-muted"
-      >We'll never share your email with anyone else.</small
-    >
-  </div>
+      >We'll never share your email with anyone else.</small>
+   
   <div class="form-group">
     <label for="password">Password</label>
     <input
@@ -29,14 +42,25 @@
       id="password"
       name="password"
       placeholder="Password"
-      ngModel="person.password"
+      [(ngModel)]="person.password"
+      #password="ngModel"
+      required
+      minlength="5"
+      maxlength="20"
     />
+    <div class="text-danger" *ngIf="password.errors && password.invalid && password.touched">
+        <div *ngIf="password.errors['required']">password is required</div>
+        <div *ngIf="password.errors['password']">password is not valid</div>
+        <div *ngIf="password.errors['minlength']">password must be at least 5 characters long</div>
+        <div *ngIf="password.errors['maxlength']">Password must be max 20 characters long</div>
+        <pre>{{password.errors | json }}</pre>
+    </div>
   </div>
   <div class="form-group form-check">
     <input type="checkbox" class="form-check-input" id="exampleCheck1" />
     <label class="form-check-label" for="exampleCheck1">Check me out</label>
   </div>
-  <button type="submit" class="btn btn-primary">Submit</button>
+  <button type="submit" class="btn btn-primary" (click)="onSubmit(loginForm)" [disabled]="!loginForm.valid">Submit</button>
+</div>
 </form>
-
 <pre>{{ loginForm.value | json }}</pre>
